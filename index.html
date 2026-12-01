@@ -533,35 +533,44 @@ const DATA = {
   [2, "Dia da Cidade: Anchieta faz 139 anos", "A definir", "Reel de aniversário com trend e carrossel Anchieta em 5 datas (1579, 1759, 12/08/1887, 02/12/1887 e hoje). Ponto facultativo"],
   [3, "Dia Internacional das Pessoas com Deficiência", "Renata", "Card stories"],
   [3, "Quem faz Anchieta nº 4: o CER", "A definir", "POV: o dia no Centro Especializado em Reabilitação"],
+  [3, "Matrículas", "A definir", ""],
   [5, "Vídeo Turismo: passeio de barco no Rio Benevente", "Wandinho", "Tema natureza. Saída da Colônia de Pesca ou da Praça dos Imigrantes, manguezal e garças. Combinar com os barqueiros"],
   [6, "Foto Turismo: Casa da Cultura", "João", "Tema história. Fachada de 1927, no Porto de Cima"],
   [7, "Passo a passo nº 4: teste rápido no CTA", "A definir", "Dezembro Vermelho. Tom sério. Confirmar local e horário com a Saúde"],
-  [8, "Resolveu nº 4: obra ou serviço entregue", "A definir", "Antes e depois com áudio em alta"],
+  [7, "Stories: Dengue", "A definir", ""],
   [9, "Meme útil: Ouvidoria", "A definir", "Reclamar no grupo do bairro x reclamar na Ouvidoria. Ouvidoria: (28) 3536-3233"],
   [10, "Dia Internacional dos Direitos Humanos", "Renata", "Card stories"],
   [10, "Quem faz Anchieta nº 5", "A definir", "POV de conselheiro tutelar ou equipe do CREAS"],
+  [10, "Dezembro Laranja", "A definir", "Card"],
   [12, "Atleta Destaque de dezembro", "Isabela", "Material pronto"],
   [12, "Vídeo Turismo: Praia de Ubu", "Wandinho", "Tema praia. Águas claras e calmas"],
   [13, "Foto Turismo: estrada do Vale Viver Corindiba", "João", "Tema interior e agroturismo. 12 km pavimentados, pórtico na BR-101"],
   [14, "Programação de Natal da cidade", "A definir", "Formato lista de presente. Confirmar com as secretarias"],
+  [14, "Stories: Dengue", "A definir", ""],
   [15, "Resolveu nº 5: obra ou serviço entregue", "A definir", "Antes e depois com áudio em alta"],
-  [16, "Meme útil: 2026 em memes", "A definir", "Balanço leve do ano. Mais carrossel Antes e depois: 5 entregas de 2026"],
+  [15, "Meme bomba: 13º salário", "Marcos", ""],
   [17, "Mensagem de fim de ano das secretarias (vídeo)", "A definir", "10 segundos de cada secretaria, em corte rápido"],
+  [17, "Compre em Anchieta", "A definir", "Carrossel"],
   [18, "Meme: a semana antes do recesso", "A definir", "Junto da última Semana em 1 min do ano"],
   [19, "Vídeo Turismo: Ruínas do Rio Salinas", "Wandinho", "Tema história. As 32 colunas. Gravar até o dia 20, recesso a partir do dia 23"],
   [20, "Foto Turismo: desova das tartarugas em Guanabara", "João", "Tema natureza. Seguir a orientação do Projeto IPCMAR, sem luz e sem aproximação"],
   [22, "Horários e plantões do fim de ano", "A definir", "Card feed: Pronto Atendimento, coleta de lixo, vans e UBSs. Recesso administrativo de 23 a 31/12"],
+  [22, "Post sobre salva-vidas", "A definir", ""],
   [23, "Recesso administrativo: programar tudo antes", "A definir", "De 23 a 31/12 (Lei Municipal 1.255/2017). Tudo agendado no Meta"],
   [24, "Véspera de Natal", "A definir", "Mensagem do prefeito e horários de funcionamento"],
   [25, "Natal", "A definir", "Card de Feliz Natal, só ele no dia"],
-  [26, "Vídeo Turismo: Boca da Baleia", "Wandinho", "Tema praia. Recesso: gravar antes"],
+  [26, "Cobertura: Alexandre Pires", "A definir", ""],
   [27, "Foto Turismo: Mirante do Cruzeiro, em Alto Pongal", "João", "Tema interior e religiosidade. Capela de Nossa Senhora do Carmo e vista da região. Recesso: fotografar antes"],
   [28, "Chamada: Réveillon 2026 (vídeo)", "A definir", "Gravar até o dia 18 e agendar. Programação a confirmar com a SETUR"],
   [29, "Retrospectiva de 2026 (vídeo)", "A definir", "Recap em trend, agendada antes do recesso"],
   [31, "Réveillon 2026", "A definir", "Cobertura ao vivo e stories. Escalar quem cobre durante o recesso"]],
 "2027-01": [[1, "Ano Novo: Confraternização Universal", "A definir", "Card de Feliz Ano Novo"],
   [1, "Abertura oficial do Verão 2027", "A definir", "Programação a confirmar"],
-  [1, "Janeiro Branco: saúde mental", "A definir", "Verificar com a Saúde"],
+  [1, "Os serviços não param", "A definir", "Carrossel"],
+  [2, "Agenda de Verão", "A definir", "Alinhar com o Turismo"],
+  [3, "Vídeo: Anchieta além da praia", "Wandinho", ""],
+  [4, "IPTU", "A definir", ""],
+  [5, "Janeiro Branco: saúde mental", "A definir", "Verificar com a Saúde"],
   [31, "Dia Mundial de Combate à Hanseníase (Janeiro Roxo)", "A definir", "Verificar com a Saúde"]],
 "2027-02": [[1, "Fevereiro Laranja e Roxo: leucemia, Alzheimer e lúpus", "A definir", "Verificar com a Saúde"],
   [8, "Carnaval", "A definir", "Ponto facultativo. Confirmar decreto municipal e programação"],
@@ -795,6 +804,9 @@ function aplicarEstado(e){
 const pendentes = () => SUGS.filter(x => x.status === "pendente");
 const sugCount = d => pendentes().filter(x => x.data === isoDia(d)).length;
 
+// Pautas criadas pelo site (planilha) que foram substituídas por uma pauta deste arquivo.
+const SUBSTITUIDAS = new Set(["x:5922b94c-fe60-44c9-baaa-23155386016f"]);   // "13º salário" virou o meme bomba
+
 // Todas as pautas com as alterações aplicadas (inclui as aprovadas das sugestões).
 function todosItens(){
   const out = [];
@@ -802,7 +814,7 @@ function todosItens(){
     const dt = key + "-" + pad2(d);
     out.push({id:"s:"+dt+":"+cyrb53(t).toString(36), data:dt, titulo:t, owner:o, obs:obs||"", feito:false, formato:inferirFormato(t, obs||""), link:"", programada:false, legenda:"", horario:"", colab:""});
   }));
-  EXTRAS.forEach(x => out.push({id:x.id, data:x.data, titulo:x.titulo, owner:x.responsavel || "A definir", obs:x.obs || "", feito:false, formato:x.formato || "", link:linkOk(x.link) ? x.link : "", programada:false, legenda:"", horario:"", colab:""}));
+  EXTRAS.filter(x => !SUBSTITUIDAS.has(x.id)).forEach(x => out.push({id:x.id, data:x.data, titulo:x.titulo, owner:x.responsavel || "A definir", obs:x.obs || "", feito:false, formato:x.formato || "", link:linkOk(x.link) ? x.link : "", programada:false, legenda:"", horario:"", colab:""}));
   return out.map(x => {
     const a = ALT[x.id]; if (!a) return x;
     const rem = a.removida === true || a.removida === "TRUE" || a.removida === 1;
