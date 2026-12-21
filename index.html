@@ -197,12 +197,20 @@ dialog input[type=text]:focus,dialog input[type=url]:focus,dialog input[type=dat
 .leg textarea:focus,.leg input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 .leg .campos{display:grid;grid-template-columns:150px 1fr;gap:10px}
 .leg .rot{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:6px 0 4px;display:block}
+.leg .campos.so-colab{grid-template-columns:minmax(0,1fr)}   /* só o colab: ocupa a largura toda, com os botões lado a lado */
+.leg .so-colab .arrobas-chips{gap:8px;margin:0 0 12px}
+.leg .so-colab>div>input[type=text]{max-width:460px}
+.leg .novo-perfil{margin-top:12px}
+.leg .novo-abrir{font:inherit;font-size:13.5px;font-weight:600;padding:4px 0;border:0;background:none;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.leg .novo-campos{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;max-width:680px;margin-top:4px}
+.leg .novo-campos[hidden]{display:none}
 .leg .cont{font-size:12px;color:var(--ink-soft);text-align:right;margin-top:2px}
 .leg .botoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .leg .botoes .btn{padding:8px 14px;font-size:14px}
 .leg .salvo{font-size:13px;font-weight:700;color:var(--joao)}
 .leg .lido{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
-@media (max-width:860px){.leg .campos{grid-template-columns:1fr}.leg .botoes .btn{flex:1 1 0}}
+@media (max-width:600px){.leg .novo-campos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.leg .campos{grid-template-columns:1fr}.leg .botoes .btn{flex:1 1 0}.leg .botoes .btn.pri{flex:1 1 100%}}
 a.btn{text-decoration:none;display:inline-block}
 a.btn[hidden]{display:none}
 .dem{padding:14px 16px;border:1.5px solid var(--border);border-radius:14px;margin-bottom:12px;background:#fff;display:grid;gap:6px}
@@ -328,7 +336,7 @@ html,body{overflow-x:hidden}
   </section>
   <section id="vLeg" hidden>
     <div class="sughead"><h2>Dados de postagem</h2></div>
-    <p class="aviso-leve">Para marcar ✓ numa pauta é preciso escolher a <b>legenda</b>, o <b>horário</b> e o <b>colab</b> (ou <b>Sem colab</b>). Os dados aparecem aqui, e você pode editar de novo quando quiser, até a pauta ser programada.</p>
+    <p class="aviso-leve">Para marcar ✓ numa pauta é preciso escolher o <b>colab</b> (ou <b>Sem colab</b>). Os dados aparecem aqui, e você pode editar de novo quando quiser, até a pauta ser programada.</p>
     <div class="tfilt" id="legFiltro"></div>
     <p class="vazio" id="legVazio" hidden>Nada por aqui. Quando uma pauta receber ✓, ela aparece nesta aba até ser programada ou postada.</p>
     <div id="legLista"></div>
@@ -1117,9 +1125,9 @@ const pendentesDados = () => listaDados().filter(x => !dadosPreenchidos(x));
 function formDados(c, x, opc = {}){
   const ok = h("span","salvo");
   const sem = semLegenda(x.formato);
-  const g = h("div","campos");
-  const w2 = h("div"); w2.appendChild(h("span","rot","Colab (perfil que divide o post)"));
-  const co = h("input"); co.type = "text"; co.maxLength = 100; co.value = x.colab; co.placeholder = "@perfil"; co.autocomplete = "off"; co.autocapitalize = "off"; w2.appendChild(co);
+  const g = h("div","campos so-colab");
+  const w2 = h("div"); w2.appendChild(h("span","rot","Escolha um ou mais perfis para o colab"));
+  const co = h("input"); co.type = "text"; co.maxLength = 100; co.value = x.colab; co.placeholder = "@perfil"; co.autocomplete = "off"; co.autocapitalize = "off"; co.setAttribute("aria-label","Colab escolhido ou outro perfil");
   const chips = h("div","arrobas-chips");
   const SEM = "Sem colab";
   const atual = () => co.value.trim() === SEM ? [] : co.value.split(/[\s,]+/).map(normArroba).filter(Boolean);
@@ -1138,12 +1146,19 @@ function formDados(c, x, opc = {}){
   });
   chips.insertBefore(semBtn, chips.firstChild);
   co.addEventListener("input", pintar);
+  w2.appendChild(chips);
+  w2.appendChild(h("span","rot","Escolhido (ou digite outro @perfil)")); w2.appendChild(co);
   if (ADMIN){
-    // só o administrador cadastra novos botões (aqui embaixo, junto dos botões)
-    const nome = h("input"); nome.type = "text"; nome.placeholder = "Nome do botão"; nome.maxLength = 30; nome.setAttribute("aria-label","Nome do novo botão");
-    const novo = h("input"); novo.type = "text"; novo.placeholder = "@perfil"; novo.maxLength = 40; novo.autocapitalize = "off"; novo.setAttribute("aria-label","Arroba do novo botão");
-    const mais = h("button","btn","+ Adicionar botão"); mais.type = "button";
-    const form = h("div","arrobas-add"); form.appendChild(nome); form.appendChild(novo); form.appendChild(mais);
+    // só o administrador cadastra novos botões; os campos ficam recolhidos para não confundir com o colab da pauta
+    const nome = h("input"); nome.type = "text"; nome.placeholder = "Ex.: Cultura"; nome.maxLength = 30; nome.setAttribute("aria-label","Nome do novo botão");
+    const novo = h("input"); novo.type = "text"; novo.placeholder = "Ex.: @culturaanchieta"; novo.maxLength = 40; novo.autocapitalize = "off"; novo.setAttribute("aria-label","Arroba do novo botão");
+    const mais = h("button","btn","Adicionar"); mais.type = "button";
+    const campo = (rot, el) => { const l = h("label"); l.appendChild(h("span","rot",rot)); l.appendChild(el); return l; };
+    const form = h("div","novo-campos"); form.hidden = true;
+    form.appendChild(campo("Nome do botão", nome)); form.appendChild(campo("Perfil do Instagram", novo)); form.appendChild(mais);
+    const abrir = h("button","novo-abrir","+ Cadastrar novo perfil na lista"); abrir.type = "button"; abrir.setAttribute("aria-expanded","false");
+    abrir.addEventListener("click", () => { form.hidden = !form.hidden; abrir.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) nome.focus(); });
+    const caixa = h("div","novo-perfil"); caixa.appendChild(abrir); caixa.appendChild(form);
     mais.addEventListener("click", async () => {
       const a = normArroba(novo.value); if (!a) return;
       try {
@@ -1153,8 +1168,8 @@ function formDados(c, x, opc = {}){
         chips.appendChild(b); nome.value = ""; novo.value = "";
       } catch(err){ alert(msgErro(err)); }
     });
-    w2.appendChild(chips); w2.appendChild(form);
-  } else w2.appendChild(chips);
+    w2.appendChild(caixa);
+  }
   if (!sem) g.appendChild(w2); c.appendChild(g);
   const bt = h("div","botoes"); const sv = h("button","btn pri", dadosPreenchidos(x) ? "Salvar alterações" : (opc.marcar ? "Salvar e marcar como feita" : "Salvar")); sv.type = "button";
   bt.appendChild(sv);
@@ -1203,7 +1218,7 @@ function renderLeg(){
     top.appendChild(h("span","resp", fmtDia(x.data) + " (" + DOW[new Date(yy, mm-1, dd).getDay()] + ") · " + x.owner));
     if (x.formato){ const d = h("div","acoesp"), t = h("span","tag",x.formato); corVars(t, corFormato(x.formato)); d.appendChild(t); top.appendChild(d); }
     c.appendChild(top); c.appendChild(h("strong",null,x.titulo));
-    c.appendChild(h("div","auto","Para dar o ✓ nesta pauta, escolha a legenda, o horário e o colab (ou Sem colab)."));
+    c.appendChild(h("div","auto","Para dar o ✓ nesta pauta, escolha o colab ou clique em Sem colab."));
     const fim = () => { pedidoCheck = null; legSujo = false; renderLeg(); };
     formDados(c, x, {marcar:true, aoCancelar:fim, aoSalvar:fim});
     lista.appendChild(c);
